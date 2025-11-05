@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VM Designs and Projects — Luxury Interiors</title>
+  <meta name="description" content="VM Designs and Projects — bespoke TV stands, ceilings, kitchens and interior joinery for high-end homes." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#050405;
+      --panel:#0f0f10;
+      --muted:#cfc6bf;
+      --gold:#caa24a;
+      --accent:#e9d9c2;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg), #0b0b0b 40%);
+      color:var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Layout */
+    .wrap{max-width:var(--container);margin:0 auto;padding:36px 28px;}
+    header.top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:12px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--gold), #f6e6b9);
+      display:flex;align-items:center;justify-content:center;color:#050505;font-weight:700;font-family:'Playfair Display',serif;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.5);
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
+    nav a:hover{color:var(--gold)}
+
+    /* Hero */
+    .hero{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns: 1fr 460px;
+      gap:36px;
+      align-items:stretch;
+    }
+    .hero-left{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      display:flex;flex-direction:column;justify-content:center;
+      min-height:420px;
+    }
+    .hero-left h2{
+      font-family: 'Playfair Display', serif;
+      font-size:36px;
+      margin:0 0 8px 0;
+      color:var(--accent);
+    }
+    .tagline{color:var(--muted);margin-bottom:18px;font-size:15px}
+    .cta-row{display:flex;gap:14px;align-items:center;margin-top:18px}
+    .btn{
+      background:var(--gold);
+      color:#050405;padding:12px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+      box-shadow: 0 6px 18px rgba(202,162,74,0.18);
+    }
+    .btn.secondary{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);
+    }
+
+    /* Right hero / quick gallery */
+    .hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    .hero-img{
+      flex:1;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .hero-img img {
+  width: 100%;
+  max-width: 420px;   /* perfect size for a hero section */
+  height: auto;
+  object-fit: contain;  /* shows the full image neatly */
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+    .mini-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.mini-gallery img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+    /* Services */
+    .services{
+      margin-top:34px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .service{
+      background:var(--panel);
+      border-radius:12px;padding:20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .service h3{margin:0 0 10px 0;color:var(--gold)}
+    .service p{color:var(--muted);font-size:14px;margin:0}
+
+    /* Gallery */
+    .gallery-wrap{margin-top:36px;border-radius:12px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+    .gallery-grid img{width:100%;height:200px;object-fit:cover;border-radius:10px;cursor:pointer;transition:transform .28s}
+    .gallery-grid img:hover{transform:scale(1.02)}
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);
+      z-index:1200;opacity:0;pointer-events:none;transition:opacity .2s;
+    }
+    .lightbox.open{opacity:1;pointer-events:auto}
+    .lightbox img{max-width:90%;max-height:85%;border-radius:10px;box-shadow:0 28px 80px rgba(0,0,0,0.8)}
+
+    /* Quote / contact */
+    .contact{
+      margin-top:36px;display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:start;
+    }
+    .contact .desc{background:var(--panel);padding:26px;border-radius:12px}
+    .contact h3{color:var(--gold);margin-top:0}
+    .contact form{display:flex;flex-direction:column;gap:12px;padding:18px;background:rgba(255,255,255,0.02);border-radius:12px}
+    input,textarea,select{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:8px;color:var(--accent);
+      outline:none;font-size:14px
+    }
+    input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.35)}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{
+      margin-top:40px;padding:28px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.02)
+    }
+
+    /* WhatsApp floating */
+    .whatsapp-float{
+      position:fixed;right:20px;bottom:20px;z-index:1400;
+    }
+    .whatsapp-float a{
+      display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;
+      background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 12px 30px rgba(18,140,126,0.28);
+      color:white;text-decoration:none;border:0;
+    }
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr 1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .wrap{padding:18px}
+      nav{display:none}
+      .hero{grid-template-columns:1fr;gap:16px}
+      .hero-right{order:2}
+      .hero-left{order:1;padding:22px}
+      .gallery-grid{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr}
+    }
+
+    /* subtle decorative underline */
+    .under {display:inline-block;height:6px;background:linear-gradient(90deg,var(--gold), rgba(202,162,74,0.2));width:64px;border-radius:8px;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">VM</div>
+        <div>
+          <h1>VM Designs &amp; Projects</h1>
+          <p>Luxury joinery • Bespoke ceilings • Signature kitchens</p>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="#quote">Get a Quote</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-left">
+        <h2>Designs that define a home.</h2>
+        <div class="tagline">Premium TV stands, ceilings, kitchens and bespoke projects crafted for elite residences and refined spaces.</div>
+
+        <p class="small">We combine modern materials, precise joinery and integrated lighting to deliver interiors that feel both timeless and contemporary. Local craftsmen. International standards.</p>
+
+        <div class="cta-row">
+          <button class="btn" onclick="scrollToSection('#quote')">Request a Quote</button>
+          <a class="btn secondary" href="portfolio.html">Explore Portfolio</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">
+          <div style="display:flex;gap:12px;align-items:center">
+            <strong style="color:var(--gold)">Project types</strong>
+            <div class="under"></div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;color:var(--muted)">
+            <span style="padding:6px 8px;background:rgba(255,255,255,0.02);border-radius:8px">High-end Villas</span>
+            <span style="padding:6px 8px;background:rgba(255,255,255,0.02);border-radius:8px">Showrooms</span>
+            <span style="padding:6px 8px;background:rgba(255,255,255,0.02);border-radius:8px">Luxury Apartments</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="hero-img">
+          <img src="item21.jpg" alt="Luxury living room ceiling by VM Designs" />
+        </div>
+
+        <div class="mini-gallery">
+          <img src="item13.jpg" alt="Custom TV stand design" />
+          <img src="item22.jpg" alt="lighting and ceiling detail" />
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services" aria-label="Services">
+      <div class="service">
+        <h3>Custom TV Stands & Media Walls</h3>
+        <p>Seamless floating cabinets, concealed wiring, integrated lighting and premium finishes tailor-made to your AV setup.</p>
+      </div>
+      <div class="service">
+        <h3>Bespoke Ceilings & Cove Lighting</h3>
+        <p>Architectural ceiling treatments with dynamic LED cove lighting and acoustic solutions for drama and comfort.</p>
+      </div>
+      <div class="service">
+        <h3>Designer Kitchens & Joinery</h3>
+        <p>Luxury kitchens with engineered surfaces, soft-close cabinetry, concealed storage and elegant hardware.</p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery-wrap" aria-label="Portfolio">
+      <h2 style="margin:0;font-family:'Playfair Display',serif">Signature Projects</h2>
+      <div style="color:var(--muted);margin-top:6px;font-size:14px">A selection of our recent works — click to enlarge</div>
+
+      <div class="gallery-grid" style="margin-top:14px">
+        <img src="item23.jpg" alt="Signature ceiling" data-full="images/item.jpg" />
+        <img src="item8.jpg" alt="Floating TV stand" data-full="images/item2.jpg" />
+        <img src="item20.jpg" alt="Living design" data-full="images/item.jpg" />
+        <!-- Add more images by copying the line and changing src/data-full -->
+      </div>
+    </section>
+
+    <!-- CONTACT / QUOTE -->
+    <section id="quote" class="contact">
+      <div class="desc">
+        <h3>Get a personalized quote</h3>
+        <p class="small">Tell us a bit about your project and we’ll prepare a tailored proposal. Provide measurements, desired finishes and timeline for the most accurate quote.</p>
+
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:10px">
+            <strong style="display:block;color:var(--gold)">Phone</strong>
+            <div class="small">+27 73 105 1857</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:10px">
+            <strong style="display:block;color:var(--gold)">Turnaround</strong>
+            <div class="small">Design to installation — depends on scope</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="contactForm" onsubmit="sendQuote(event)">
+        <input type="text" id="name" placeholder="Your full name" required />
+        <input type="email" id="email" placeholder="Email address" required />
+        <input type="tel" id="phone" placeholder="Phone number" value="+27" />
+        <select id="service">
+          <option value="TV Stand">TV Stand / Media Wall</option>
+          <option value="Ceiling">Ceiling / Cove Lighting</option>
+          <option value="Kitchen">Kitchen & Joinery</option>
+          <option value="Other">Other Custom Project</option>
+        </select>
+        <textarea id="message" rows="5" placeholder="Tell us about your project — measurements, finishes, timeline"></textarea>
+
+        <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+          <div style="font-size:13px;color:var(--muted)">We'll follow up within 48 hours.</div>
+          <div>
+            <button type="submit" class="btn">Send Request</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <footer id="contact" style="margin-top:30px">
+      <div>© <strong>VM Designs and Projects</strong> — Crafted for luxury homes</div>
+      <div style="margin-top:8px;color:var(--muted)">Designed by VM • <a href="tel:+27731051857" style="color:var(--gold);text-decoration:none">+27 73 105 1857</a></div>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-label="Image preview" onclick="toggleLightbox(false)">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <!-- WhatsApp floating button -->
+  <div class="whatsapp-float" aria-hidden="false">
+    <a href="https://wa.me/27731051857" target="_blank" rel="noopener noreferrer" title="Message VM on WhatsApp">
+      <!-- simple WhatsApp SVG -->
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.52 3.48A11.92 11.92 0 1 0 3.48 20.52L2 22l1.6-.42A11.92 11.92 0 0 0 20.52 3.48Z" fill="white" fill-opacity="0.03"/>
+        <path d="M17.472 14.382c-.26-.13-1.538-.76-1.774-.85-.236-.09-.408-.13-.58.13-.17.26-.66.85-.81 1.02-.15.17-.29.19-.55.06-.26-.13-1.09-.4-2.08-1.28-.77-.68-1.29-1.53-1.44-1.79-.15-.26-.02-.4.12-.53.12-.12.26-.31.39-.46.12-.15.16-.26.26-.43.09-.17.04-.32-.02-.45-.06-.13-.58-1.4-.8-1.92-.212-.5-.428-.43-.58-.44-.15-.01-.32-.01-.5-.01-.17 0-.45.06-.69.32-.24.26-.91.89-.91 2.18 0 1.28.93 2.52 1.06 2.7.13.18 1.83 2.8 4.44 3.92 2.61 1.12 2.61.75 3.08.68.47-.07 1.53-.62 1.74-1.22.21-.6.21-1.12.15-1.22-.06-.1-.22-.15-.48-.27z" fill="#fff"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    // Lightbox
+    const galleryImages = document.querySelectorAll('.gallery-grid img, .mini-gallery img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    galleryImages.forEach(img => {
+      img.addEventListener('click', (e) => {
+        const src = e.currentTarget.dataset.full || e.currentTarget.src;
+        openLightbox(src, e.currentTarget.alt || '');
+      });
+    });
+
+    function openLightbox(src, alt='') {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function toggleLightbox(forceClose){
+      if(forceClose === false){
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      } else {
+        lightbox.classList.toggle('open');
+        document.body.style.overflow = lightbox.classList.contains('open') ? 'hidden' : '';
+      }
+    }
+    lightbox.addEventListener('click', (e) => {
+      if(e.target === lightbox) toggleLightbox(false);
+    });
+
+    // Smooth scroll
+    function scrollToSection(sel){
+      const el = document.querySelector(sel);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // Contact form - basic mailto fallback
+    function sendQuote(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+
+      // Build subject + body
+      const subject = encodeURIComponent(`Quote request — ${service} — ${name}`);
+      let body = `Name: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AService: ${service}%0A%0ADetails:%0A${encodeURIComponent(message)}`;
+
+      // Open mailto (fallback)
+      const mailto = `mailto:vmdesigns@example.com?subject=${subject}&body=${body}`;
+      // First try to open mailto
+      window.location.href = mailto;
+
+      // Show a quick thank-you overlay
+      alert('Thank you — your quote request is ready in your mail app. You can also message us on WhatsApp.');
+    }
+
+    // small accessibility: close lightbox with esc
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') toggleLightbox(false);
+    });
+  </script>
+</body>
+</html>
